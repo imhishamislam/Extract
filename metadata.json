@@ -1,0 +1,8 @@
+{
+  "name": "InkExtract",
+  "description": "Professional DTF print extraction, AI artwork studio, and browser-based 300 DPI gang sheet production suite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

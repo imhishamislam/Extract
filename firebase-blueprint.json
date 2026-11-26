@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated InkExtract member profile document isolated strictly to the account owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the member."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Full name of the member."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254,
+          "description": "Member email address (PII, strictly owner-only read)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "StudioGeneration": {
+      "title": "StudioGeneration",
+      "description": "A member's AI Image Studio generation record with compact preview thumbnail and print metadata.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique generation record ID."
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner UID matching parent user document."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["text-to-image", "image-to-image"],
+          "description": "Studio generation mode."
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "User prompt submitted to AI Studio."
+        },
+        "stylePreset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Selected DTF member style preset name."
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["1:1", "3:4", "4:3", "16:9", "9:16"],
+          "description": "Aspect ratio of the generated image."
+        },
+        "previewDataUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250000,
+          "description": "Compact compressed JPEG/WebP preview thumbnail under 250KB."
+        },
+        "width": {
+          "type": "number",
+          "description": "Output image width in pixels."
+        },
+        "height": {
+          "type": "number",
+          "description": "Output image height in pixels."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["gemini", "proxy", "public-api", "canvas"],
+          "description": "Rendering engine that generated the image."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the generation was saved."
+        }
+      },
+      "required": [
+        "id",
+        "uid",
+        "mode",
+        "prompt",
+        "stylePreset",
+        "aspectRatio",
+        "previewDataUrl",
+        "width",
+        "height",
+        "source",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated member profile documents containing account metadata."
+    },
+    "/users/{userId}/generations/{generationId}": {
+      "schema": { "$ref": "#/entities/StudioGeneration" },
+      "description": "Member-private AI Image Studio generation history subcollection."
+    }
+  }
+}
